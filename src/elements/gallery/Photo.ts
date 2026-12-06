@@ -1,4 +1,4 @@
-import {css, html, LitElement} from 'lit'
+import {css, html, LitElement, nothing} from 'lit'
 import {customElement, property} from 'lit/decorators.js'
 import {galleryStyles} from '@elements/gallery/styles.ts'
 
@@ -70,6 +70,12 @@ export class Photo extends LitElement {
   @property()
   src: string = ''
 
+  @property()
+  srcset: string = ''
+
+  @property()
+  sizes: string = '100vw'
+
   /* the long description, read by screen readers -- keep it distinct from caption */
   @property()
   alt: string = ''
@@ -101,7 +107,7 @@ export class Photo extends LitElement {
   render() {
     return html`
       <button class="photo" type="button" @click=${this._select}>
-        <img src="${this.src}" alt="${this.alt}" loading="${this.loading}" decoding="async"/>
+        <img src="${this.src}" srcset="${this.srcset || nothing}" sizes="${this.srcset ? this.sizes : nothing}" alt="${this.alt}" loading="${this.loading}" decoding="async"/>
       </button>
     `
   }
