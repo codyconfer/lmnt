@@ -16,7 +16,7 @@
     "lit": "^3.3.3"
   },
   "devDependencies": {
-    "rollup-plugin-minify-template-literals": "^2.1.0",
+    "rollup-plugin-minify-template-literals": "^2.2.0",
     "terser": "^5.51.4",
     "typescript": "~7.0.2",
     "vite": "^8.1.5"
